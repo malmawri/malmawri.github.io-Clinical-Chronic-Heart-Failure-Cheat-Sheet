@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHF Clinical Cheat Sheet – Dr. Brinkworth</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card2: #1c2230;
+    --border: #30363d;
+    --red: #e05c5c;
+    --red-soft: #3d1f1f;
+    --blue: #4da3e8;
+    --blue-soft: #1a2a3d;
+    --green: #4ec98a;
+    --green-soft: #1a3028;
+    --yellow: #f0c060;
+    --yellow-soft: #2e2414;
+    --purple: #a78bfa;
+    --purple-soft: #261d3d;
+    --teal: #38bdf8;
+    --teal-soft: #0e2233;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --display: 'Syne', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0d1117 40%, #0a1a2a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-title {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--red);
+    line-height: 1.1;
+  }
+  .header-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .badge-red { background: var(--red-soft); color: var(--red); border: 1px solid #5a2020; }
+  .badge-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #1e3d5c; }
+  .badge-green { background: var(--green-soft); color: var(--green); border: 1px solid #1e4a38; }
+
+  /* LAYOUT */
+  .page { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+  .full { grid-column: 1 / -1; }
+  .span2 { grid-column: span 2; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 10px 10px 0 0;
+  }
+  .card-red::before { background: var(--red); }
+  .card-blue::before { background: var(--blue); }
+  .card-green::before { background: var(--green); }
+  .card-yellow::before { background: var(--yellow); }
+  .card-purple::before { background: var(--purple); }
+  .card-teal::before { background: var(--teal); }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+  .card-title-red { color: var(--red); }
+  .card-title-blue { color: var(--blue); }
+  .card-title-green { color: var(--green); }
+  .card-title-yellow { color: var(--yellow); }
+  .card-title-purple { color: var(--purple); }
+  .card-title-teal { color: var(--teal); }
+
+  /* BULLETS */
+  ul.list { list-style: none; padding: 0; }
+  ul.list li {
+    padding: 2px 0 2px 14px;
+    position: relative;
+    color: var(--text);
+  }
+  ul.list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+  ul.list li strong { color: var(--yellow); font-weight: 600; }
+  ul.sub { margin-left: 14px; }
+  ul.sub li { font-size: 11.5px; color: var(--muted); }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--border);
+    background: #0d1117;
+  }
+  td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #1e2530;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--yellow); }
+  .t-red { color: var(--red); font-weight: 600; }
+  .t-blue { color: var(--blue); }
+  .t-green { color: var(--green); }
+  .t-muted { color: var(--muted); font-size: 11px; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin: 1px 2px 1px 0;
+  }
+  .tag-red { background: var(--red-soft); color: var(--red); }
+  .tag-blue { background: var(--blue-soft); color: var(--blue); }
+  .tag-green { background: var(--green-soft); color: var(--green); }
+  .tag-yellow { background: var(--yellow-soft); color: var(--yellow); }
+  .tag-purple { background: var(--purple-soft); color: var(--purple); }
+  .tag-teal { background: var(--teal-soft); color: var(--teal); }
+  .tag-muted { background: #1c2230; color: var(--muted); }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .alert-red { background: var(--red-soft); border-left: 3px solid var(--red); }
+  .alert-green { background: var(--green-soft); border-left: 3px solid var(--green); }
+  .alert-yellow { background: var(--yellow-soft); border-left: 3px solid var(--yellow); }
+  .alert-blue { background: var(--blue-soft); border-left: 3px solid var(--blue); }
+  .alert-purple { background: var(--purple-soft); border-left: 3px solid var(--purple); }
+
+  /* PILL ROW */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .pill-red { color: var(--red); border-color: var(--red); background: var(--red-soft); }
+  .pill-blue { color: var(--blue); border-color: var(--blue); background: var(--blue-soft); }
+  .pill-green { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+  .pill-yellow { color: var(--yellow); border-color: var(--yellow); background: var(--yellow-soft); }
+  .pill-purple { color: var(--purple); border-color: var(--purple); background: var(--purple-soft); }
+  .pill-teal { color: var(--teal); border-color: var(--teal); background: var(--teal-soft); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 6px 0;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TWO-COL WITHIN CARD */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  /* FORMULA BOX */
+  .formula {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--teal);
+    text-align: center;
+    margin: 6px 0;
+  }
+
+  /* HIGHLIGHT */
+  .hl-red { color: var(--red); }
+  .hl-green { color: var(--green); }
+  .hl-yellow { color: var(--yellow); }
+  .hl-blue { color: var(--blue); }
+  .hl-purple { color: var(--purple); }
+  .hl-teal { color: var(--teal); }
+  .hl-muted { color: var(--muted); }
+
+  /* STAR */
+  .star { color: var(--yellow); margin-right: 3px; }
+
+  p.note { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+  /* MINI GRID */
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .mini-box {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+  }
+  .mini-box .label { font-family: var(--mono); font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .mini-box .val { font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+
+  @media print {
+    body { background: white; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">Congestive Heart Failure</div>
+    <div class="header-sub">Dr. Brinkworth, PharmD BCPS · Roosevelt University CSHP · Clinical Review Cheat Sheet</div>
+  </div>
+  <div class="badge-row">
+    <span class="badge badge-red">HFrEF</span>
+    <span class="badge badge-blue">HFpEF</span>
+    <span class="badge badge-green">GDMT</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- ═══ ROW 1: BASICS ═══ -->
+  <div class="section-header">Pathophysiology & Definitions</div>
+  <div class="grid-4">
+
+    <div class="card card-red">
+      <div class="section-label">Definition</div>
+      <div class="card-title card-title-red">What is HF?</div>
+      <ul class="list">
+        <li>Abnormal cardiac function due to <strong>impaired filling and/or ejection</strong> of blood</li>
+        <li><strong>CO = HR × SV</strong></li>
+        <li>Frank-Starling: ↑ preload → ↑ SV (up to a point)</li>
+      </ul>
+      <div class="formula">CO = HR × SV &nbsp;|&nbsp; LVEF = SV/EDV × 100</div>
+      <div class="alert alert-red">6.7M Americans affected · 5-yr survival: 57%</div>
+    </div>
+
+    <div class="card card-yellow">
+      <div class="section-label">Etiology</div>
+      <div class="card-title card-title-yellow">HFrEF vs HFpEF Causes</div>
+      <div class="two-col">
+        <div>
+          <div class="tag tag-red">HFrEF</div>
+          <ul class="list" style="margin-top:4px">
+            <li>CAD / MI / ischemia</li>
+            <li>Dilated CMP (drug, viral, postpartum)</li>
+            <li>Pressure overload (HTN, valve stenosis)</li>
+            <li>Volume overload (regurgitation, shunts)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tag tag-blue">HFpEF</div>
+          <ul class="list" style="margin-top:4px">
+            <li>↑ ventricular stiffness</li>
+            <li>Hypertrophy (HCM, HTN)</li>
+            <li>Infiltrative (amyloidosis, sarcoid)</li>
+            <li>MI/ischemia, pericarditis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <div class="section-label">Pathophysiology</div>
+      <div class="card-title card-title-blue">Compensatory Mechanisms</div>
+      <table>
+        <tr><th>Mechanism</th><th>Benefit</th><th>Harm</th></tr>
+        <tr><td>↑ Preload (Na/H₂O retention)</td><td class="t-green">↑ SV via Frank-Starling</td><td class="t-red">Edema, ↑ MVO₂</td></tr>
+        <tr><td>Vasoconstriction</td><td class="t-green">Maintains BP</td><td class="t-red">↑ afterload, ↑ MVO₂</td></tr>
+        <tr><td>Tachycardia / ↑ contractility</td><td class="t-green">Maintains CO</td><td class="t-red">β₁ downreg, arrhythmias</td></tr>
+        <tr><td>Ventricular remodeling</td><td class="t-green">↓ wall stress</td><td class="t-red">Systolic/diastolic dysfunction, fibrosis</td></tr>
+      </table>
+      <div class="alert alert-blue" style="margin-top:7px">RAAS drives most compensation → ventricular remodeling → pharmacotherapy targets RAAS</div>
+    </div>
+
+    <div class="card card-green">
+      <div class="section-label">Classification by LVEF</div>
+      <div class="card-title card-title-green">EF Categories</div>
+      <table>
+        <tr><th>Type</th><th>LVEF</th></tr>
+        <tr><td><span class="tag tag-blue">HFpEF</span></td><td class="t-blue">≥ 50%</td></tr>
+        <tr><td><span class="tag tag-muted">HFmrEF</span></td><td style="color:var(--muted)">41–49%</td></tr>
+        <tr><td><span class="tag tag-red">HFrEF</span></td><td class="t-red">≤ 40%</td></tr>
+        <tr><td><span class="tag tag-green">HFimpEF</span></td><td class="t-green">Was ≤40%, now >40%</td></tr>
+      </table>
+      <div class="alert alert-green" style="margin-top:6px"><strong style="color:var(--green)">HFimpEF</strong> treated <em>same as HFrEF</em> — do not stop GDMT</div>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 2: STAGING / ASSESSMENT ═══ -->
+  <div class="section-header">Diagnosis & Staging</div>
+  <div class="grid-3">
+
+    <div class="card card-purple">
+      <div class="section-label">Symptoms & Signs</div>
+      <div class="card-title card-title-purple">Clinical Presentation</div>
+      <div class="two-col">
+        <div>
+          <div class="tag tag-purple">Symptoms</div>
+          <ul class="list" style="margin-top:4px">
+            <li>Dyspnea, orthopnea</li>
+            <li>Fatigue, exercise intolerance</li>
+            <li>Weight gain / edema (≥2 kg overnight; ≥5 kg/wk)</li>
+            <li>Nocturia, cough</li>
+            <li>GI: nausea, anorexia, bloating</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tag tag-red">Signs</div>
+          <ul class="list" style="margin-top:4px">
+            <li>Tachycardia, tachypnea</li>
+            <li>S3 gallop, rales</li>
+            <li>JVD / HJR</li>
+            <li>Pitting edema, ascites</li>
+            <li>Hepatomegaly, cool extremities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-teal">
+      <div class="section-label">Workup</div>
+      <div class="card-title card-title-teal">Diagnostic Evaluation</div>
+      <ul class="list">
+        <li><strong>BNP / NT-proBNP</strong> — ambulatory: BNP ≥35 / NT-pro ≥125; hospitalized: BNP ≥100 / NT-pro ≥300</li>
+        <li><strong>Echo (TTE)</strong> — gold standard; assess LVEF, structure, valves</li>
+        <li><strong>Labs:</strong> BMP + Mg/Ca, CBC, LFTs, UA, lipids, A1c, TFTs, iron studies</li>
+        <li><strong>ECG, CXR</strong></li>
+        <li><strong>Physical Exam:</strong> weight, JVD/HJR, lung exam, edema</li>
+      </ul>
+      <div class="alert alert-teal">BNP may be falsely low in patients on ARNI (sacubitril/valsartan)</div>
+    </div>
+
+    <div class="card card-yellow">
+      <div class="section-label">Staging</div>
+      <div class="card-title card-title-yellow">ACC/AHA + NYHA</div>
+      <table>
+        <tr><th>ACC/AHA</th><th>NYHA</th><th>Description</th></tr>
+        <tr><td class="t-muted">A</td><td class="t-muted">—</td><td>At risk, no structural disease</td></tr>
+        <tr><td class="t-muted">B</td><td class="t-blue">I</td><td>Structural disease, no symptoms / No activity limitation</td></tr>
+        <tr><td style="color:var(--yellow)">C</td><td class="t-blue">II</td><td>Symptoms with ordinary activity</td></tr>
+        <tr><td style="color:var(--yellow)">C</td><td style="color:var(--yellow)">III</td><td>Symptoms with minimal exertion</td></tr>
+        <tr><td class="t-red">D</td><td class="t-red">IV</td><td>Symptoms at rest, refractory HF</td></tr>
+      </table>
+      <p class="note">ACC/AHA: one direction only. NYHA: fluid, can improve or worsen.</p>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 3: GDMT OVERVIEW ═══ -->
+  <div class="section-header">Goal-Directed Medical Therapy (GDMT)</div>
+  <div class="grid-2">
+
+    <div class="card card-red">
+      <div class="section-label">HFrEF — Four Pillars</div>
+      <div class="card-title card-title-red">Morbidity + Mortality Benefit</div>
+      <div class="pill-row">
+        <span class="pill pill-red">ARNI (Sacubitril/Valsartan)</span>
+        <span class="pill pill-blue">Beta Blocker</span>
+        <span class="pill pill-green">MRA</span>
+        <span class="pill pill-teal">SGLT2i</span>
+      </div>
+      <div class="divider" style="margin:10px 0"></div>
+      <div class="two-col">
+        <div>
+          <div class="tag tag-yellow" style="margin-bottom:5px">Morbidity Only</div>
+          <ul class="list">
+            <li>Hydralazine + Isosorbide dinitrate <span class="hl-muted">(AA patients, symptomatic on max GDMT)</span></li>
+            <li>Ivabradine <span class="hl-muted">(HR &gt;70 on max BB)</span></li>
+            <li>Digoxin <span class="hl-muted">(symptomatic on GDMT)</span></li>
+            <li>Loop diuretics <span class="hl-muted">(volume overload)</span></li>
+            <li>Vericiguat <span class="hl-muted">(on max GDMT, needs IV diuretic)</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="tag tag-red" style="margin-bottom:5px">ACEi/ARB</div>
+          <ul class="list">
+            <li>Use when ARNI is contraindicated or inaccessible</li>
+            <li>36-hr washout ACEi→ARNI</li>
+            <li>No washout needed ARB→ARNI</li>
+          </ul>
+          <div class="alert alert-red" style="margin-top:6px">CRT if LVEF ≤35% + NYHA II-III + QRS &gt;150<br>ICD if LVEF ≤35% + NYHA II-III + life exp &gt;1yr</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <div class="section-label">HFpEF — GDMT</div>
+      <div class="card-title card-title-blue">Evidence-Based Options</div>
+      <table>
+        <tr><th>Drug Class</th><th>Benefit</th><th>COR</th></tr>
+        <tr>
+          <td><span class="tag tag-teal">SGLT2i</span> dapagliflozin, empagliflozin</td>
+          <td class="t-green">↓ CV death + hospitalization (all LVEF)</td>
+          <td class="t-green">1</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">MRA</span> spironolactone, finerenone</td>
+          <td>↓ HF hospitalization</td>
+          <td style="color:var(--muted)">2a/2b</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">ARNI</span> sacubitril/valsartan</td>
+          <td>↓ hospitalization (women; men LVEF ≤57%)</td>
+          <td style="color:var(--muted)">2b</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-muted">ARB</span> candesartan</td>
+          <td>↓ hospitalization if can't afford ARNI</td>
+          <td style="color:var(--muted)">2b</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-yellow">Loop diuretic</span></td>
+          <td>↓ symptoms, volume management</td>
+          <td style="color:var(--muted)">—</td>
+        </tr>
+      </table>
+      <div class="alert alert-blue" style="margin-top:6px">Beta blockers, hydralazine/nitrates, ivabradine, vericiguat, digoxin: <strong style="color:var(--red)">NO benefit in HFpEF</strong></div>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 4: DRUG DETAILS ═══ -->
+  <div class="section-header">Drug Reference — Mechanism, Doses & Pearls</div>
+  <div class="grid-3">
+
+    <!-- ARNI -->
+    <div class="card card-red">
+      <div class="tag tag-red" style="margin-bottom:6px">ARNI</div>
+      <div class="card-title card-title-red">Sacubitril/Valsartan (Entresto)</div>
+      <ul class="list">
+        <li><strong>Mech:</strong> Sacubitril inhibits neprilysin (↑ BNP, bradykinin, vasodilation/natriuresis) + valsartan blocks AT1 receptor</li>
+        <li><strong>Initial (low dose):</strong> 24/26 mg BID — use if GFR &lt;30, Child-Pugh B, ACEi/ARB naïve or on low dose</li>
+        <li><strong>Initial (standard):</strong> 49/51 mg BID — use if on moderate-high dose ACEi/ARB</li>
+        <li><strong>Target:</strong> 97/103 mg BID · titrate q2 weeks</li>
+      </ul>
+      <div class="alert alert-red">
+        ⚠️ <strong>36-hr washout</strong> required when switching FROM ACEi<br>
+        No washout needed from ARB<br>
+        CI: angioedema hx, pregnancy, Child-Pugh C, concomitant aliskiren
+      </div>
+      <ul class="list" style="margin-top:6px">
+        <li>AEs: dry cough, hyperkalemia, hypotension, AKI, angioedema</li>
+        <li>Monitor: BP, K⁺, SCr/GFR at baseline and 1-2 wks post-titration</li>
+      </ul>
+    </div>
+
+    <!-- ACEi/ARB -->
+    <div class="card card-blue">
+      <div class="tag tag-blue" style="margin-bottom:6px">ACEi</div>
+      <div class="card-title card-title-blue">ACE Inhibitors</div>
+      <ul class="list">
+        <li><strong>Mech:</strong> Inhibit ACE → prevent Ang I → Ang II → vasodilation, ↓ RAAS</li>
+        <li>Class effect — all ACEi equally beneficial in HFrEF</li>
+        <li>No benefit in HFpEF</li>
+        <li>36-hr washout required before starting ARNI</li>
+      </ul>
+      <table style="margin-top:6px">
+        <tr><th>Drug</th><th>Initial</th><th>Target</th></tr>
+        <tr><td>Captopril</td><td>6.25 mg TID</td><td>50 mg TID</td></tr>
+        <tr><td>Enalapril</td><td>2.5 mg BID</td><td>10-20 mg BID</td></tr>
+        <tr><td>Lisinopril</td><td>2.5-5 mg daily</td><td>20-40 mg daily</td></tr>
+        <tr><td>Ramipril</td><td>1.25 mg daily</td><td>10 mg daily</td></tr>
+      </table>
+      <div class="divider"></div>
+      <div class="tag tag-muted" style="margin-top:4px; margin-bottom:4px">ARB — HFrEF-approved only</div>
+      <table>
+        <tr><th>Drug</th><th>Initial</th><th>Target</th></tr>
+        <tr><td>Candesartan</td><td>4-8 mg daily</td><td>32 mg daily</td></tr>
+        <tr><td>Losartan</td><td>25-50 mg daily</td><td>150 mg daily</td></tr>
+        <tr><td>Valsartan</td><td>40 mg BID</td><td>160 mg BID</td></tr>
+      </table>
+      <div class="alert alert-blue" style="margin-top:6px">AEs: dry cough (ACEi > ARB), hyperkalemia, hypotension, AKI, angioedema<br>CI: pregnancy, aliskiren combo</div>
+    </div>
+
+    <!-- Beta Blockers -->
+    <div class="card card-green">
+      <div class="tag tag-green" style="margin-bottom:6px">Beta Blockers</div>
+      <div class="card-title card-title-green">Only 3 Approved for HFrEF</div>
+      <table>
+        <tr><th>Drug</th><th>Initial</th><th>Target</th><th>Selectivity</th></tr>
+        <tr><td><strong>Bisoprolol</strong></td><td>1.25 mg daily</td><td>10 mg daily</td><td>β₁</td></tr>
+        <tr><td><strong>Carvedilol</strong></td><td>3.125 mg BID</td><td>25 mg BID*</td><td>β₁/β₂/α₁</td></tr>
+        <tr><td><strong>Metoprolol succ.</strong></td><td>12.5-25 mg daily</td><td>200 mg daily</td><td>β₁</td></tr>
+      </table>
+      <p class="note">*50 mg BID if &gt;85 kg. Carvedilol: take with food. Metoprolol succ: may split but not crush.</p>
+      <div class="alert alert-red" style="margin-top:6px">⚠️ Metoprolol TARTRATE (Lopressor) ≠ approved for HFrEF<br>
+      ⚠️ Do NOT stop abruptly — taper 1-2 weeks (rebound tachycardia, ischemia risk)</div>
+      <ul class="list" style="margin-top:6px">
+        <li>Titrate: double dose no more than q2 weeks</li>
+        <li>AEs: bradycardia, bronchospasm, hypoglycemia masking</li>
+        <li>CI: symptomatic bradycardia, advanced heart block, acute decompensated HF with hemodynamic compromise</li>
+        <li><span class="hl-red">No benefit in HFpEF</span></li>
+      </ul>
+    </div>
+
+    <!-- MRA -->
+    <div class="card card-purple">
+      <div class="tag tag-purple" style="margin-bottom:6px">MRA</div>
+      <div class="card-title card-title-purple">Mineralocorticoid Receptor Antagonists</div>
+      <ul class="list">
+        <li><strong>Mech:</strong> Block aldosterone at DCT → ↑ Na/H₂O excretion</li>
+      </ul>
+      <table style="margin-top:6px">
+        <tr><th>Drug</th><th>Initial</th><th>Target</th><th>Note</th></tr>
+        <tr><td>Spironolactone</td><td>12.5-25 mg daily</td><td>25-50 mg daily</td><td>HFrEF (RALES); HFpEF (TOPCAT)</td></tr>
+        <tr><td>Eplerenone</td><td>25 mg daily</td><td>50 mg daily</td><td>HFrEF (EPHESUS)</td></tr>
+        <tr><td>Finerenone <span class="tag tag-purple">non-steroidal</span></td><td>10-20 mg daily*</td><td>20-40 mg daily*</td><td>HFpEF/HFmrEF (FINEARTS-HF); less hyperkalemia</td></tr>
+      </table>
+      <p class="note">*Finerenone: GFR ≥60 → 20 mg; GFR 25-59 → 10 mg; GFR &lt;25 → avoid. CI: strong CYP3A4 inhibitor, adrenal insufficiency.</p>
+      <div class="alert alert-purple" style="margin-top:6px">
+        AEs: <strong style="color:var(--red)">Hyperkalemia</strong>, AKI, androgenic effects (spiro only: gynecomastia, impotence, menstrual irregularities)<br>
+        Avoid starting if K⁺ ≥5 mEq/L or GFR &lt;30
+      </div>
+    </div>
+
+    <!-- SGLT2i -->
+    <div class="card card-teal">
+      <div class="tag tag-teal" style="margin-bottom:6px">SGLT2i</div>
+      <div class="card-title card-title-teal">SGLT2 Inhibitors — Both HFrEF + HFpEF</div>
+      <ul class="list">
+        <li><strong>Mech:</strong> Inhibit SGLT2 in PCT → osmotic diuresis + natriuresis, ↓ preload/afterload, ↑ ketone metabolism</li>
+      </ul>
+      <table style="margin-top:6px">
+        <tr><th>Drug</th><th>Dose</th><th>Min GFR</th><th>Trial</th></tr>
+        <tr><td>Dapagliflozin (Farxiga)</td><td>10 mg daily</td><td>≥25</td><td>DAPA-HF, DELIVER</td></tr>
+        <tr><td>Empagliflozin (Jardiance)</td><td>10 mg daily</td><td>≥20</td><td>EMPEROR-Red/Pres</td></tr>
+        <tr><td>Sotagliflozin (Inpefa) <span class="tag tag-muted">SGLT1/2</span></td><td>200→400 mg daily</td><td>≥25</td><td>SOLOIST-WHF (T2DM)</td></tr>
+      </table>
+      <div class="alert alert-teal" style="margin-top:6px">
+        AEs: GU infections, ketoacidosis, Fournier's gangrene<br>
+        ⚠️ <strong>Hold before surgery / NPO</strong> (euglycemic DKA risk)<br>
+        ⚠️ Initiating causes permanent small ↑ SCr (↓ GFR) — normal, long-term renal protective<br>
+        CI: Type 1 DM
+      </div>
+    </div>
+
+    <!-- Other drugs -->
+    <div class="card card-yellow">
+      <div class="tag tag-yellow" style="margin-bottom:6px">Additional Agents (HFrEF)</div>
+      <div class="card-title card-title-yellow">Hydralazine/Nitrates · Ivabradine · Vericiguat · Digoxin</div>
+      <table>
+        <tr><th>Drug</th><th>Mech</th><th>Indication</th><th>Key Pearls</th></tr>
+        <tr>
+          <td>Hydralazine + ISDN</td>
+          <td>Arterial vasodilation + venodilation</td>
+          <td>AA patients symptomatic on max 4-pillar GDMT</td>
+          <td>Isosorbide DINITRATE only (not mononitrate). CI: PDE-5 inhibitors, riociguat. AE: HA, reflex tachy, drug-induced lupus (hydral)</td>
+        </tr>
+        <tr>
+          <td>Ivabradine (Corlanor)</td>
+          <td>Blocks If (funny channel) → ↓ HR, no ↓ BP</td>
+          <td>Add-on if resting HR &gt;70 on max BB dose</td>
+          <td>CI: acute HF, sick sinus, severe hepatic impairment, strong CYP3A4 inhibitor. AE: bradycardia, afib, visual disturbances</td>
+        </tr>
+        <tr>
+          <td>Vericiguat (Verquvo)</td>
+          <td>sGC stimulator → ↑ cGMP → vasodilation</td>
+          <td>Symptomatic on max GDMT requiring IV diuretic</td>
+          <td>CI: pregnancy. AE: hypotension, anemia. Start 2.5 mg → 10 mg</td>
+        </tr>
+        <tr>
+          <td>Digoxin</td>
+          <td>Inhibits Na⁺/K⁺ ATPase → ↑ Ca²⁺ → ↑ contractility</td>
+          <td>Symptomatic HFrEF on GDMT (or can't tolerate)</td>
+          <td>Goal trough <strong>0.5-0.9 ng/mL</strong> (6-8h post-dose); Toxicity ≥2 ng/mL: GI, visual halos, arrhythmia. Renally cleared.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 5: DIURETICS ═══ -->
+  <div class="section-header">Diuretics</div>
+  <div class="grid-2">
+    <div class="card card-teal">
+      <div class="section-label">Loop Diuretics — Doses & PK</div>
+      <div class="card-title card-title-teal">Furosemide · Torsemide · Bumetanide</div>
+      <table>
+        <tr><th>Drug</th><th>PO Dose</th><th>Max/day</th><th>Bioavail.</th><th>PO→IV Equiv</th></tr>
+        <tr><td><strong>Furosemide (Lasix)</strong></td><td>20-160 mg</td><td>600 mg</td><td class="t-red">10-100% (avg 50%)</td><td>40 mg PO = 20 mg IV</td></tr>
+        <tr><td><strong>Torsemide (Demadex)</strong></td><td>10-80 mg</td><td>200 mg</td><td class="t-green">80-100%</td><td>No IV form; 20 mg PO</td></tr>
+        <tr><td><strong>Bumetanide (Bumex)</strong></td><td>2-4 mg</td><td>10 mg</td><td class="t-green">80-90%</td><td>1 mg PO = 1 mg IV</td></tr>
+      </table>
+      <div class="alert alert-teal" style="margin-top:6px">
+        AEs: ototoxicity (permanent), hypokalemia, hypomagnesemia, <strong>hypocalcemia</strong>, volume depletion, AKI<br>
+        ⚠️ Sulfa allergy caution; ethacrynic acid = alternative (no sulfa group)<br>
+        CI: anuria
+      </div>
+    </div>
+    <div class="card card-blue">
+      <div class="section-label">Thiazide-like Diuretics + Resistance</div>
+      <div class="card-title card-title-blue">Add for Diuretic Resistance</div>
+      <table>
+        <tr><th>Drug</th><th>Dose</th><th>Note</th></tr>
+        <tr><td>Metolazone (Zaroxolyn)</td><td>2.5-5 mg</td><td>Give 30 min BEFORE loop diuretic</td></tr>
+        <tr><td>Chlorothiazide (Diuril)</td><td>250-1000 mg</td><td>IV available; give before loop</td></tr>
+      </table>
+      <p class="note">Thiazides: hypokalemia, hypomagnesemia, <strong>hypercalcemia</strong> (vs loops which cause hypocalcemia)</p>
+      <div class="divider"></div>
+      <div class="tag tag-yellow" style="margin-bottom:4px">Diuretic Resistance Causes</div>
+      <ul class="list">
+        <li>Inadequate dose, nonadherence, high Na⁺ intake</li>
+        <li>Gut edema → slow absorption</li>
+        <li>CKD, hypoproteinemia (loop diuretics 90-99% albumin-bound)</li>
+        <li>NSAIDs, hypotension, neurohormonal activation</li>
+      </ul>
+      <div class="alert alert-yellow" style="margin-top:6px">
+        ↑ dose/freq if: wt gain ≥2-3 lb overnight or ≥5 lb/wk, worsening dyspnea<br>
+        ↓ dose/freq if: hypotension, worsening renal function
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 6: AMYLOIDOSIS ═══ -->
+  <div class="section-header">Cardiac Amyloidosis (ATTR-CM & AL-CM)</div>
+  <div class="grid-3">
+    <div class="card card-red">
+      <div class="section-label">Overview</div>
+      <div class="card-title card-title-red">Amyloidosis Types</div>
+      <ul class="list">
+        <li><strong>AL-CM:</strong> light chain amyloid — <span class="hl-red">no approved disease-modifying therapy</span></li>
+        <li><strong>ATTR-CM:</strong> transthyretin amyloid (hereditary or wild-type)</li>
+        <li>Can cause HF with preserved OR reduced LVEF</li>
+        <li>⚠️ Standard HF GDMT (disease-modifying) should be <strong>avoided</strong> in amyloidosis</li>
+        <li>Diuretics may be used for symptom management</li>
+      </ul>
+    </div>
+    <div class="card card-yellow">
+      <div class="section-label">ATTR-CM Treatment</div>
+      <div class="card-title card-title-yellow">Transthyretin Stabilizers / Silencers</div>
+      <table>
+        <tr><th>Drug</th><th>Mech</th><th>Dose</th><th>Approval</th></tr>
+        <tr><td>Tafamidis (Vyndamax/Vyndaqel)</td><td>TTR stabilizer</td><td>61 mg or 80 mg daily (not interchangeable)</td><td>Pre-2024 guideline</td></tr>
+        <tr><td>Acoramidis (Attruby)</td><td>TTR stabilizer</td><td>712 mg BID (356 mg tabs)</td><td>Nov 2024</td></tr>
+        <tr><td>Vutrisiran (Amvuttra)</td><td>siRNA → ↓ TTR production</td><td>25 mg SQ q3 months</td><td>Mar 2025</td></tr>
+      </table>
+      <p class="note">All reduce mortality/CV hospitalizations. No listed CI or AEs in labeling for these agents.</p>
+    </div>
+    <div class="card card-green">
+      <div class="section-label">Device Therapy (HFrEF)</div>
+      <div class="card-title card-title-green">CRT & ICD Criteria</div>
+      <ul class="list">
+        <li><strong>CRT:</strong> LVEF ≤35% + NYHA II-III + QRS &gt;150 msec → biventricular pacer → reverse remodeling</li>
+        <li><strong>ICD:</strong> LVEF ≤35% + NYHA II-III + life exp &gt;1yr<br>LVEF ≤30% + NYHA I + life exp &gt;1yr<br>Prevents sudden cardiac death (40-50% of HFrEF mortality)</li>
+        <li><strong>CRT-D:</strong> Combined device if both indicated</li>
+        <li><strong>LVAD:</strong> MCS for bridge to transplant or destination therapy</li>
+      </ul>
+      <div class="alert alert-green">Stage D: consider tapering BB — negative inotropy outweighs neurohormonal benefit</div>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 7: DRUGS TO AVOID + MONITORING ═══ -->
+  <div class="section-header">Drugs to Avoid + Monitoring</div>
+  <div class="grid-2">
+    <div class="card card-red">
+      <div class="section-label">Drugs That Worsen HF</div>
+      <div class="card-title card-title-red">Precipitants & Offenders</div>
+      <table>
+        <tr><th>Drug/Class</th><th>Mechanism</th><th>Severity</th></tr>
+        <tr><td>NSAIDs</td><td>Prostaglandin inhibition → Na⁺/H₂O retention</td><td class="t-red">Major</td></tr>
+        <tr><td>Thiazolidinediones (TZDs)</td><td>Possible Ca²⁺ channel blockade</td><td class="t-red">Major</td></tr>
+        <tr><td>DPP-4i: saxagliptin, alogliptin only</td><td>Unknown</td><td class="t-red">Major</td></tr>
+        <tr><td>Non-DHP CCBs (verapamil, diltiazem)</td><td>Negative inotrope</td><td class="t-red">Major</td></tr>
+        <tr><td>Class I antiarrhythmics (flecainide, disopyramide)</td><td>Negative inotrope, proarrhythmic</td><td class="t-red">Major</td></tr>
+        <tr><td>Dronedarone, Sotalol</td><td>Negative inotrope / proarrhythmic</td><td style="color:var(--yellow)">Major-Moderate</td></tr>
+        <tr><td>Anthracyclines (doxorubicin)</td><td>Oxidative stress → direct toxicity</td><td class="t-red">Major</td></tr>
+        <tr><td>Trastuzumab, bevacizumab</td><td>Various</td><td style="color:var(--yellow)">Major-Moderate</td></tr>
+        <tr><td>Cilostazol</td><td>PD III inhibition → arrhythmias</td><td class="t-red">Contraindicated</td></tr>
+      </table>
+      <div class="alert alert-red" style="margin-top:6px">Amiodarone = preferred antiarrhythmic in HF (does not exacerbate HF)</div>
+    </div>
+
+    <div class="card card-teal">
+      <div class="section-label">Monitoring Parameters</div>
+      <div class="card-title card-title-teal">Ongoing Assessment</div>
+      <div class="two-col">
+        <div>
+          <div class="tag tag-teal" style="margin-bottom:5px">Volume & Function</div>
+          <ul class="list">
+            <li>Daily weight at home</li>
+            <li>HR, BP</li>
+            <li>JVD/HJR, peripheral edema</li>
+            <li>Dyspnea, fatigue, orthopnea</li>
+            <li>Exercise tolerance (ADLs)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tag tag-blue" style="margin-bottom:5px">Labs</div>
+          <ul class="list">
+            <li>BMP: Cr/BUN, K⁺, HCO₃, Mg</li>
+            <li>BNP / NT-proBNP</li>
+            <li>Repeat K⁺ & SCr 1-2 wks after ARNI/ACEi/ARB/MRA changes</li>
+            <li>Echo: repeat after achieving target GDMT doses for 3-6 months</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="tag tag-yellow" style="margin-bottom:5px">Comorbidity Targets</div>
+      <ul class="list">
+        <li><strong>HTN:</strong> BP goal &lt;130/80 mmHg</li>
+        <li><strong>DM:</strong> Add SGLT2i; avoid TZDs & saxagliptin/alogliptin</li>
+        <li><strong>Afib:</strong> Prefer evidence-based BBs; avoid non-DHP CCBs</li>
+      </ul>
+      <div class="alert alert-yellow" style="margin-top:6px">
+        Non-pharmacologic: Na⁺ &lt;2-3 g/day · Fluids &lt;2 L/day · Cardiac rehab · Patient/caregiver education
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TREATMENT GOALS FOOTER ═══ -->
+  <div class="section-header">Treatment Goals & Stage A</div>
+  <div class="grid-4">
+    <div class="card card-green" style="grid-column: span 2">
+      <div class="card-title card-title-green">5 Treatment Goals</div>
+      <div class="pill-row">
+        <span class="pill pill-green">Slow disease progression</span>
+        <span class="pill pill-blue">Improve quality of life</span>
+        <span class="pill pill-yellow">Reduce symptom burden</span>
+        <span class="pill pill-teal">Prevent hospitalizations</span>
+        <span class="pill pill-purple">Prolong survival</span>
+      </div>
+    </div>
+    <div class="card card-yellow" style="grid-column: span 2">
+      <div class="card-title card-title-yellow">Stage A — Risk Reduction</div>
+      <ul class="list">
+        <li>HTN patients: <strong>BP &lt;130/80 mmHg</strong></li>
+        <li>T2DM + high CV risk: <strong>SGLT2i to prevent HF hospitalization</strong></li>
+        <li>General population: regular exercise, healthy weight, no smoking, healthy diet</li>
+        <li>GLP-1 RAs: emerging evidence for ↓ HF events in HFpEF (SUMMIT 2025 tirzepatide; class meta-analysis HR 0.68)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 16px 0 4px; font-family: var(--mono); font-size: 10px; color: var(--muted);">
+    Based on 2022 AHA/ACC/HFSA HF Guidelines · 2024 ACC HFrEF Expert Consensus · 2023 ACC HFpEF Expert Consensus · Dr. Brinkworth, PharmD BCPS – Roosevelt University CSHP
+  </div>
+</div>
+</body>
+</html>
